@@ -151,7 +151,7 @@ h3 {
 }
 
 /* =========================================
-   BOTONES RECTANGULARES DE CORTE EJECUTIVO
+   BOTONES EN FORMA DE PASTILLA
    ========================================= */
 .cta-buttons {
   display: flex;
@@ -162,7 +162,7 @@ h3 {
 .btn {
   display: inline-block;
   padding: 15px 32px;
-  border-radius: 2px; /* Esquinas afiladas, cero estética de app móvil */
+  border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
   font-size: 14px;
