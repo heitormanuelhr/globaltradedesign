@@ -7,12 +7,12 @@
   --navy-deep: #091E32;       /* Azul marino pizarra profundo */
   --navy-mid: #133454;        /* Azul institucional */
   --accent-bronze: #8C6D46;   /* Acento metálico sobrio */
-  --text-main: #1C1E21;       /* Carbón oscuro (menos agresivo que #000) */
+  --accent-gold: #C5A880;     /* Acento cálido sobre fondo oscuro */
+  --text-main: #1C1E21;       /* Carbón oscuro */
   --text-muted: #525860;      /* Gris técnico */
   --border-line: #DEDCD6;     /* Línea fina de plano arquitectónico */
   
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 * {
@@ -26,7 +26,7 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-main);
   background-color: var(--bg-main);
   color: var(--text-main);
   line-height: 1.65;
@@ -40,18 +40,19 @@ body {
 }
 
 /* =========================================
-   TIPOGRAFÍA Y ETIQUETAS
+   TIPOGRAFÍA HOMOGÉNEA Y ETIQUETAS
    ========================================= */
 h1, h2 {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-family: var(--font-main);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 h3 {
-  font-family: var(--font-sans);
-  font-weight: 600;
+  font-family: var(--font-main);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--navy-deep);
 }
 
@@ -66,7 +67,7 @@ h3 {
 }
 
 .section-tag.light {
-  color: #C5A880;
+  color: var(--accent-gold);
 }
 
 /* =========================================
@@ -101,7 +102,7 @@ h3 {
 .nav-links a {
   text-decoration: none;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-main);
   transition: color 0.2s ease;
 }
@@ -111,11 +112,11 @@ h3 {
 }
 
 .nav-links .nav-cta {
-  padding: 9px 20px;
+  padding: 9px 22px;
   border: 1px solid var(--navy-deep);
   color: var(--navy-deep);
-  font-weight: 600;
-  border-radius: 2px;
+  font-weight: 700;
+  border-radius: 999px;
 }
 
 .nav-links .nav-cta:hover {
@@ -124,30 +125,39 @@ h3 {
 }
 
 /* =========================================
-   HERO (CABECERA PRINCIPAL)
+   HERO (PRIMER IMPACTO SÓLIDO Y CONTUNDENTE)
    ========================================= */
 .hero {
-  background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-line);
-  padding: 95px 0 105px;
+  background: linear-gradient(135deg, var(--navy-deep) 0%, #0E2942 100%);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--navy-mid);
+  padding: 105px 0 115px;
+  position: relative;
 }
 
 .hero-inner {
-  max-width: 820px;
+  max-width: 840px;
+}
+
+.hero .eyebrow {
+  color: var(--accent-gold);
+  border-left: 2px solid var(--accent-gold);
+  padding-left: 12px;
 }
 
 .hero h1 {
-  font-size: clamp(40px, 5.5vw, 62px);
-  color: var(--navy-deep);
+  font-size: clamp(38px, 5vw, 58px);
+  color: #FFFFFF;
   margin-bottom: 24px;
 }
 
 .hero-subtitle {
-  font-size: 19px;
-  color: var(--text-muted);
+  font-size: 18.5px;
+  color: #D0D7DF;
   max-width: 680px;
-  margin-bottom: 38px;
+  margin-bottom: 40px;
   font-weight: 400;
+  line-height: 1.7;
 }
 
 /* =========================================
@@ -163,14 +173,39 @@ h3 {
   display: inline-block;
   padding: 15px 32px;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  font-size: 14px;
-  letter-spacing: 0.04em;
+  font-size: 13.5px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   transition: all 0.25s ease;
 }
 
+/* Botones dentro del Hero oscuro */
+.hero .btn-primary {
+  background-color: var(--accent-gold);
+  color: var(--navy-deep);
+  border: 1px solid var(--accent-gold);
+}
+
+.hero .btn-primary:hover {
+  background-color: #D5BA95;
+  border-color: #D5BA95;
+  transform: translateY(-1px);
+}
+
+.hero .btn-secondary {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #FFFFFF;
+}
+
+/* Botones estándar sobre fondo claro (Final CTA) */
 .btn-primary {
   background-color: var(--navy-deep);
   color: #FFFFFF;
@@ -180,6 +215,7 @@ h3 {
 .btn-primary:hover {
   background-color: var(--navy-mid);
   border-color: var(--navy-mid);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
@@ -197,7 +233,7 @@ h3 {
    SECCIONES GENERALES
    ========================================= */
 section {
-  padding: 85px 0;
+  padding: 88px 0;
 }
 
 .section-bordered {
@@ -216,13 +252,13 @@ section {
 }
 
 .section-header h2 {
-  font-size: clamp(32px, 4vw, 42px);
+  font-size: clamp(30px, 3.8vw, 40px);
   color: var(--navy-deep);
   margin-bottom: 14px;
 }
 
 .section-intro {
-  font-size: 17px;
+  font-size: 16.5px;
   color: var(--text-muted);
 }
 
@@ -237,13 +273,13 @@ section {
 }
 
 .split-col h2 {
-  font-size: 38px;
+  font-size: 34px;
   color: var(--navy-deep);
   margin-bottom: 20px;
 }
 
 .split-col p {
-  font-size: 16.5px;
+  font-size: 16px;
   color: var(--text-main);
   margin-bottom: 16px;
 }
@@ -252,12 +288,12 @@ section {
   background-color: var(--navy-deep);
   color: #F4F4F2;
   padding: 44px 38px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .dark-card h2 {
   color: #FFFFFF;
-  font-size: 32px;
+  font-size: 30px;
 }
 
 .dark-card p {
@@ -265,10 +301,11 @@ section {
 }
 
 .lead-quote {
-  font-family: var(--font-serif);
-  font-size: 24px !important;
-  font-style: italic;
+  font-family: var(--font-main);
+  font-size: 21px !important;
+  font-weight: 700;
   color: #FFFFFF !important;
+  line-height: 1.35;
   margin-bottom: 18px;
 }
 
@@ -280,8 +317,8 @@ section {
 
 .small-note {
   font-size: 13.5px !important;
-  color: #C5A880 !important;
-  font-weight: 500;
+  color: var(--accent-gold) !important;
+  font-weight: 600;
   margin-bottom: 0 !important;
 }
 
@@ -304,16 +341,17 @@ section {
 }
 
 .box-number {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 700;
+  display: inline-block;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   color: var(--accent-bronze);
   margin-bottom: 12px;
 }
 
 .industry-box h3 {
-  font-size: 19px;
+  font-size: 18.5px;
   margin-bottom: 10px;
 }
 
@@ -345,7 +383,7 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
 .service-card:hover {
@@ -355,17 +393,18 @@ section {
 .badge {
   display: inline-block;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--navy-mid);
   background-color: #EBF0F5;
-  padding: 4px 10px;
+  padding: 5px 11px;
+  border-radius: 3px;
   margin-bottom: 18px;
 }
 
 .service-card h3 {
-  font-size: 20px;
+  font-size: 19.5px;
   line-height: 1.3;
   margin-bottom: 14px;
 }
@@ -406,11 +445,6 @@ section {
 .service-highlight strong {
   display: block;
   color: var(--navy-deep);
-  margin-bottom: 4px;
-}
-
-.service-highlight span {
-  color: var(--text-muted);
 }
 
 /* =========================================
@@ -438,8 +472,9 @@ section {
 }
 
 .portfolio-header h3 {
-  font-family: var(--font-serif);
-  font-size: 28px;
+  font-family: var(--font-main);
+  font-size: 24px;
+  font-weight: 800;
   color: var(--navy-deep);
 }
 
@@ -472,7 +507,7 @@ section {
 .portfolio-link {
   display: inline-block;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--navy-deep);
   text-decoration: none;
   border-bottom: 1px solid var(--accent-bronze);
@@ -508,7 +543,7 @@ section {
 .testimonial-banner {
   background-color: var(--navy-deep);
   color: #FFFFFF;
-  padding: 70px 0;
+  padding: 75px 0;
   text-align: center;
 }
 
@@ -517,25 +552,27 @@ section {
 }
 
 .testimonial-banner blockquote {
-  font-family: var(--font-serif);
-  font-size: clamp(26px, 3.5vw, 34px);
-  font-style: italic;
+  font-family: var(--font-main);
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   line-height: 1.35;
   margin-bottom: 16px;
 }
 
 .testimonial-banner cite {
   font-style: normal;
-  font-size: 13px;
-  letter-spacing: 0.1em;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #C5A880;
+  color: var(--accent-gold);
 }
 
 .final-cta {
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-line);
-  padding: 90px 0;
+  padding: 95px 0;
 }
 
 .final-cta-inner {
@@ -543,15 +580,15 @@ section {
 }
 
 .final-cta h2 {
-  font-size: clamp(34px, 4.5vw, 46px);
+  font-size: clamp(32px, 4.2vw, 44px);
   color: var(--navy-deep);
   margin-bottom: 16px;
 }
 
 .final-cta p {
-  font-size: 18px;
+  font-size: 17.5px;
   color: var(--text-muted);
-  margin-bottom: 32px;
+  margin-bottom: 34px;
 }
 
 /* =========================================
@@ -588,7 +625,7 @@ footer {
 .footer-email {
   display: inline-block;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--navy-deep);
   text-decoration: none;
   margin-bottom: 8px;
@@ -600,6 +637,7 @@ footer {
   justify-content: flex-end;
   gap: 12px;
   font-size: 14px;
+  font-weight: 500;
 }
 
 .footer-actions a {
